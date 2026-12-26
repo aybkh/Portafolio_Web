@@ -6,7 +6,7 @@
 
 export type Lang = 'es' | 'ca' | 'en' | 'fr' | 'de';
 export type Scene = 'web' | 'tpv' | 'laptop';
-export interface Project { id: string; key: string; scene: Scene; title?: string; color: string; ink?: string; url?: string; repo?: string; isNew?: boolean; edu?: boolean; stack: string[]; }
+export interface Project { id: string; key: string; scene: Scene; title?: string; color: string; ink?: string; url?: string; repo?: string; isNew?: boolean; featured?: boolean; edu?: boolean; stack: string[]; }
 export interface Job { n: string; company: string; logo: string; wide?: boolean; place: string; url?: string; current?: boolean; tasks: number; tags: string[]; }
 
 export const LANGS: { code: Lang; label: string; short: string }[] = [
@@ -157,6 +157,29 @@ export const TECH: Record<string, string> = {
 
 export const PROJECTS: Project[] = [
   {
+    "id": "programelo",
+    "key": "pg",
+    "scene": "web",
+    "title": "Prográmelo",
+    "featured": true,
+    "color": "#f0602a",
+    "url": "https://programelo.com",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      ".NET",
+      "ESC/POS",
+      "Resend",
+      "Cloudflare",
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
     "id": "quicondueix",
     "key": "qc",
     "scene": "web",
@@ -176,99 +199,6 @@ export const PROJECTS: Project[] = [
       "PWA",
       "Claude Code",
       "Codex"
-    ]
-  },
-  {
-    "id": "r7sultan",
-    "key": "p10",
-    "scene": "web",
-    "title": "R7barbershop",
-    "color": "#c9a24a",
-    "url": "https://r7barbershop.com",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Resend",
-      "Telegram Bot",
-      "Cloudflare",
-      "Claude Code",
-      "Codex",
-      "GitHub"
-    ]
-  },
-  {
-    "id": "getvtc",
-    "key": "p8",
-    "scene": "web",
-    "title": "GetVTC",
-    "color": "#2f7cf6",
-    "url": "https://getvtcbarcelona.com",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Resend",
-      "Cloudflare",
-      "Claude Code",
-      "Codex",
-      "GitHub"
-    ]
-  },
-  {
-    "id": "kebab",
-    "key": "p7",
-    "scene": "tpv",
-    "title": "The Kebab Lab",
-    "color": "#e2602a",
-    "url": "https://thekebablab.es",
-    "stack": [
-      ".NET",
-      "React",
-      "SQLite",
-      "Entity Framework",
-      "Tailwind CSS",
-      "ESC/POS",
-      "GitHub"
-    ]
-  },
-  {
-    "id": "snack",
-    "key": "p5",
-    "scene": "tpv",
-    "title": "Snack Tanger 303",
-    "color": "#3f9b4c",
-    "url": "https://snacktanger303.com/",
-    "stack": [
-      ".NET",
-      "React",
-      "SQLite",
-      "Entity Framework",
-      "Tailwind CSS",
-      "ESC/POS",
-      "Python",
-      "GitHub"
-    ]
-  },
-  {
-    "id": "amigos2",
-    "key": "p11",
-    "scene": "web",
-    "title": "Amigos2",
-    "color": "#2fae6a",
-    "url": "https://amigos2.es",
-    "stack": [
-      "React",
-      "Vite",
-      "Supabase",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "Cloudflare",
-      "GitHub"
     ]
   },
   {
@@ -325,6 +255,28 @@ export const PROJECTS: Project[] = [
 
 /** [subtítulo, descripción corta] por proyecto e idioma */
 export const SHORT: Record<string, Record<Lang, [string, string]>> = {
+  "pg": {
+    "es": [
+      "Mi marca de software y webs para negocios",
+      "Diseño, programo y mantengo webs, cartas digitales, reservas y TPV para restaurantes, barberías y empresas de la zona."
+    ],
+    "ca": [
+      "La meva marca de programari i webs per a negocis",
+      "Dissenyo, programo i mantinc webs, cartes digitals, reserves i TPV per a restaurants, barberies i empreses de la zona."
+    ],
+    "en": [
+      "My software and web brand for businesses",
+      "I design, build and maintain websites, digital menus, booking systems and POS for local restaurants, barbershops and companies."
+    ],
+    "fr": [
+      "Ma marque de logiciels et de sites pour les entreprises",
+      "Je conçois, développe et maintiens des sites, cartes digitales, réservations et caisses pour des restaurants, barbiers et entreprises de la région."
+    ],
+    "de": [
+      "Meine Marke für Software und Websites",
+      "Ich entwerfe, programmiere und betreue Websites, digitale Speisekarten, Buchungssysteme und Kassen für Restaurants, Barbershops und Firmen aus der Region."
+    ]
+  },
   "qc": {
     "es": [
       "Turnos de coche compartido",
@@ -345,116 +297,6 @@ export const SHORT: Record<string, Record<Lang, [string, string]>> = {
     "de": [
       "Fahrgemeinschaft",
       "Web-App für Kollegen mit Fahrgemeinschaft: Jeder markiert seine Tage, die App bestimmt fair, wer fährt."
-    ]
-  },
-  "p10": {
-    "es": [
-      "Reservas y TPV para barbería",
-      "Reservas online en tiempo real sin solapamientos, avisos al barbero por Telegram y TPV integrado."
-    ],
-    "ca": [
-      "Reserves i TPV per a barberia",
-      "Reserves en línia en temps real sense solapaments, avisos al barber per Telegram i TPV integrat."
-    ],
-    "en": [
-      "Barbershop booking & POS",
-      "Real-time online booking with no double bookings, Telegram alerts for the barber and a built-in POS."
-    ],
-    "fr": [
-      "Réservations et caisse pour barbier",
-      "Réservation en ligne en temps réel sans doublons, alertes Telegram et caisse intégrée."
-    ],
-    "de": [
-      "Buchung & Kasse für Barbershop",
-      "Echtzeit-Buchungen ohne Doppelbelegung, Telegram-Benachrichtigungen und integrierte Kasse."
-    ]
-  },
-  "p8": {
-    "es": [
-      "Marketplace de licencias VTC",
-      "Web para comprar, vender y solicitar licencias VTC en España, con blog y panel de administración."
-    ],
-    "ca": [
-      "Marketplace de llicències VTC",
-      "Web per comprar, vendre i sol·licitar llicències VTC a Espanya, amb blog i panell d’administració."
-    ],
-    "en": [
-      "VTC licence marketplace",
-      "Website to buy, sell and request VTC licences in Spain, with a blog and an admin panel."
-    ],
-    "fr": [
-      "Marketplace de licences VTC",
-      "Site pour acheter, vendre et demander des licences VTC en Espagne, avec blog et back-office."
-    ],
-    "de": [
-      "Marktplatz für VTC-Lizenzen",
-      "Website zum Kaufen, Verkaufen und Beantragen von VTC-Lizenzen in Spanien, mit Blog und Admin-Panel."
-    ]
-  },
-  "p7": {
-    "es": [
-      "TPV, cocina y carta digital",
-      "TPV táctil, pantalla de cocina y kiosco para el restaurante, más su web con la carta siempre actualizada."
-    ],
-    "ca": [
-      "TPV, cuina i carta digital",
-      "TPV tàctil, pantalla de cuina i quiosc per al restaurant, i la seva web amb la carta sempre al dia."
-    ],
-    "en": [
-      "POS, kitchen & digital menu",
-      "Touch POS, kitchen display and kiosk for the restaurant, plus its website with an always up-to-date menu."
-    ],
-    "fr": [
-      "Caisse, cuisine et carte digitale",
-      "Caisse tactile, écran cuisine et borne pour le restaurant, et son site avec la carte toujours à jour."
-    ],
-    "de": [
-      "Kasse, Küche & digitale Karte",
-      "Touch-Kasse, Küchendisplay und Kiosk für das Restaurant, dazu die Website mit aktueller Speisekarte."
-    ]
-  },
-  "p5": {
-    "es": [
-      "TPV, cocina y carta digital",
-      "Sistema local para el restaurante (comandas, cocina, caja) que publica la carta en la web con un solo botón."
-    ],
-    "ca": [
-      "TPV, cuina i carta digital",
-      "Sistema local per al restaurant (comandes, cuina, caixa) que publica la carta a la web amb un sol botó."
-    ],
-    "en": [
-      "POS, kitchen & digital menu",
-      "On-site system for the restaurant (orders, kitchen, till) that publishes the menu online with one button."
-    ],
-    "fr": [
-      "Caisse, cuisine et carte digitale",
-      "Système local du restaurant (commandes, cuisine, caisse) qui publie la carte en ligne en un clic."
-    ],
-    "de": [
-      "Kasse, Küche & digitale Karte",
-      "Lokales System für das Restaurant (Bestellungen, Küche, Kasse), das die Karte per Klick online stellt."
-    ]
-  },
-  "p11": {
-    "es": [
-      "Web y panel del restaurante",
-      "Web pública y panel para que el propietario cambie carta, precios, promociones y fotos sin ayuda."
-    ],
-    "ca": [
-      "Web i panell del restaurant",
-      "Web pública i panell perquè el propietari canviï carta, preus, promocions i fotos sense ajuda."
-    ],
-    "en": [
-      "Restaurant website & admin",
-      "Public website and a panel so the owner can update menu, prices, promotions and photos on his own."
-    ],
-    "fr": [
-      "Site et back-office du restaurant",
-      "Site public et back-office pour modifier carte, prix, promotions et photos en toute autonomie."
-    ],
-    "de": [
-      "Restaurant-Website & Admin",
-      "Öffentliche Website und Panel, damit der Inhaber Karte, Preise, Aktionen und Fotos selbst pflegt."
     ]
   },
   "p9": {
@@ -572,6 +414,118 @@ export const QC: Record<Lang, { long: string; features: string[] }> = {
     ]
   }
 };
+
+/** Prográmelo (proyecto destacado): texto largo y soluciones [título, detalle] */
+export const PG: Record<Lang, { long: string; solutions: [string, string][] }> = {
+  "es": {
+    "long": "Prográmelo reúne todo lo que hago para negocios: cada solución sale de un proyecto real que ya está en producción. El cliente habla directamente conmigo, desde la primera idea hasta el soporte.",
+    "solutions": [
+      [
+        "TPV y carta digital",
+        "Comandas a cocina, caja y menú en la TV."
+      ],
+      [
+        "Web con carta QR",
+        "La carta en 10 idiomas y precios editables."
+      ],
+      [
+        "Web que trae clientes",
+        "Web corporativa con blog, lista para Google."
+      ],
+      [
+        "Reservas 24/7",
+        "Citas online con avisos automáticos."
+      ]
+    ]
+  },
+  "ca": {
+    "long": "Prográmelo reuneix tot el que faig per a negocis: cada solució surt d’un projecte real que ja està en producció. El client parla directament amb mi, des de la primera idea fins al suport.",
+    "solutions": [
+      [
+        "TPV i carta digital",
+        "Comandes a cuina, caixa i menú a la TV."
+      ],
+      [
+        "Web amb carta QR",
+        "La carta en 10 idiomes i preus editables."
+      ],
+      [
+        "Web que porta clients",
+        "Web corporativa amb blog, a punt per a Google."
+      ],
+      [
+        "Reserves 24/7",
+        "Cites en línia amb avisos automàtics."
+      ]
+    ]
+  },
+  "en": {
+    "long": "Prográmelo brings together everything I build for businesses: each solution comes from a real project already in production. Clients deal directly with me, from the first idea to support.",
+    "solutions": [
+      [
+        "POS & digital menu",
+        "Kitchen orders, till and menu on the TV."
+      ],
+      [
+        "Website with QR menu",
+        "The menu in 10 languages, with editable prices."
+      ],
+      [
+        "Website that brings clients",
+        "Company site with a blog, ready for Google."
+      ],
+      [
+        "24/7 bookings",
+        "Online appointments with automatic alerts."
+      ]
+    ]
+  },
+  "fr": {
+    "long": "Prográmelo réunit tout ce que je fais pour les entreprises : chaque solution vient d’un projet réel déjà en production. Le client parle directement avec moi, de la première idée au support.",
+    "solutions": [
+      [
+        "Caisse et carte digitale",
+        "Commandes en cuisine, caisse et menu sur la TV."
+      ],
+      [
+        "Site avec carte QR",
+        "La carte en 10 langues et des prix modifiables."
+      ],
+      [
+        "Site qui attire des clients",
+        "Site d’entreprise avec blog, prêt pour Google."
+      ],
+      [
+        "Réservations 24h/24",
+        "Rendez-vous en ligne avec alertes automatiques."
+      ]
+    ]
+  },
+  "de": {
+    "long": "Prográmelo bündelt alles, was ich für Unternehmen baue: Jede Lösung stammt aus einem echten Projekt, das bereits läuft. Kunden sprechen direkt mit mir, von der ersten Idee bis zum Support.",
+    "solutions": [
+      [
+        "Kasse & digitale Karte",
+        "Küchenbons, Kasse und Menü auf dem TV."
+      ],
+      [
+        "Website mit QR-Karte",
+        "Die Karte in 10 Sprachen, Preise selbst änderbar."
+      ],
+      [
+        "Website, die Kunden bringt",
+        "Firmenwebsite mit Blog, bereit für Google."
+      ],
+      [
+        "Buchungen rund um die Uhr",
+        "Online-Termine mit automatischen Hinweisen."
+      ]
+    ]
+  }
+};
+
+/** Webs y apps publicadas en total, incluidas las de clientes que ya no se listan una a una */
+export const LIVE_COUNT = 8;
 
 export const EXPERIENCE: Job[] = [
   {

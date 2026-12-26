@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import base from '../data/base.json';
-import { LANGS, QC, SHORT, UI, type Lang, type Project } from '../data/content';
+import { LANGS, PG, QC, SHORT, UI, type Lang, type Project } from '../data/content';
 
 /* Textos nuevos de la versión React (paleta de comandos, etc.) */
 const UI2: Record<Lang, Record<string, string>> = {
@@ -61,6 +61,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         const q = QC[lang] ?? QC.es;
         out.long = [q.long];
         out.features = q.features;
+      } else if (p.key === 'pg') {
+        const g = PG[lang] ?? PG.es;
+        out.long = [g.long];
+        out.features = g.solutions.map(([a, d]) => `${a}: ${d}`);
       } else {
         const d = (bAny(`proj.${p.key}_details`) ?? {}) as { description?: string; features?: string[] };
         const desc = b(`proj.${p.key}_desc`);

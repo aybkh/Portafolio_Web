@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, type Variants } from 'motion/react';
-import { PROJECTS, SPOKEN, STACK_TILE } from '../data/content';
+import { LIVE_COUNT, SPOKEN, STACK_TILE } from '../data/content';
 import { useI18n } from '../lib/i18n';
 import { Icon, Logo, spotlight } from './ui';
 import { PhotoCode } from './PhotoCode';
@@ -40,7 +40,6 @@ const T = 'card spot p-[18px] lg:p-[22px]';
 
 export function Hero() {
   const { t } = useI18n();
-  const live = PROJECTS.filter((p) => p.url).length;
   return (
     <section id="hero" className="wrap pt-3.5 pb-2 lg:pt-6">
       <div className="grid grid-cols-2 gap-3 [grid-template-areas:'intro_intro''photo_now''photo_num''qc_qc''langs_stack']
@@ -84,7 +83,7 @@ export function Hero() {
 
         {/* Webs en producción */}
         <motion.div custom={3} variants={tile} initial="hidden" animate="show" onPointerMove={spotlight} className={`${T} flex flex-col justify-end [grid-area:num]`}>
-          <span className="font-display text-[54px] leading-none font-extrabold tracking-[-.05em] lg:text-[64px]"><CountUp to={live} /></span>
+          <span className="font-display text-[54px] leading-none font-extrabold tracking-[-.05em] lg:text-[64px]"><CountUp to={LIVE_COUNT} /></span>
           <span className="mt-1 text-[13px] leading-snug text-muted">{t('live')}</span>
         </motion.div>
 
