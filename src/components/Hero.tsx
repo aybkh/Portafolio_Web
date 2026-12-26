@@ -59,7 +59,7 @@ export function Hero() {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.8 }}
             className="mt-4 max-w-[46ch] text-[16.5px] text-muted lg:text-lg">{t('lead')}</motion.p>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.7, ease: EASE }}
-            className="mt-6 grid grid-cols-2 gap-2 sm:flex">
+            className="mt-6 flex flex-wrap gap-2 max-sm:*:grow">
             <a className="btn btn-primary px-3 sm:px-5" href="#proyectos">{t('cta_projects')}<Icon name="arrowRight" /></a>
             <a className="btn px-3 sm:px-5" href="#contacto">{t('nav.contact')}</a>
           </motion.div>

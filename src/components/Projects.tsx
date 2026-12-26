@@ -42,7 +42,7 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (id: str
         <p className="-mt-1 text-[15px] leading-snug font-semibold" style={{ color: 'color-mix(in srgb, var(--c) 65%, var(--text))' }}>{tx.sub}</p>
         <p className="text-[15.5px] text-muted">{tx.short}</p>
         <TechList items={p.stack} />
-        <div className="mt-1 grid grid-cols-2 gap-2 sm:flex">
+        <div className="mt-1 flex flex-wrap gap-2 max-sm:*:grow">
           {p.url
             ? <a className="btn btn-primary px-3 text-[14.5px] sm:px-5" href={p.url} target="_blank" rel="noopener">{t('visit')}<Icon name="arrowUpRight" /></a>
             : <a className="btn btn-primary px-3 text-[14.5px] sm:px-5" href={p.repo} target="_blank" rel="noopener"><Logo id="github" className="size-[1.1em] rounded-full bg-white" />{t('code')}</a>}
@@ -71,7 +71,7 @@ function FeaturedCard({ p, i: n, onOpen }: { p: Project; i: number; onOpen: (id:
           <h3><img src="/brand/programelo.webp" alt="Prográmelo" width={900} height={214} className="-ml-1 w-[min(100%,300px)] lg:w-full lg:max-w-[360px]" /></h3>
           <p className="text-[17px] leading-snug font-semibold text-[#ff7040] lg:text-[19px]">{tx.sub}</p>
           <p className="max-w-[48ch] text-[15.5px] text-[#bfb5a8] lg:text-[16.5px]">{tx.short}</p>
-          <div className="mt-1 grid grid-cols-2 gap-2 sm:flex">
+          <div className="mt-1 flex flex-wrap gap-2 max-sm:*:grow">
             <a className="btn !border-transparent !bg-[#c24c1a] px-3 text-[14.5px] !text-white sm:px-5" href={p.url} target="_blank" rel="noopener">{t('visit')}<Icon name="arrowUpRight" /></a>
             <button className="btn !border-white/20 !bg-white/5 px-3 text-[14.5px] !text-[#f3eee3] sm:px-5" onClick={() => onOpen(p.id)}>{t('details')}</button>
           </div>

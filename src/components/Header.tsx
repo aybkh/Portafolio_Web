@@ -108,7 +108,7 @@ export function Header({ theme, onTheme, onPalette }: { theme: string; onTheme: 
               ))}
             </nav>
             <button onClick={() => { setMenu(false); onPalette(); }} className="btn mt-6 w-full justify-start gap-3 text-muted">
-              <Icon name="search" />{t('search')}
+              <Icon name="search" /><span className="min-w-0 truncate">{t('search')}</span>
             </button>
           </motion.div>
         )}

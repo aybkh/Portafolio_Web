@@ -44,8 +44,8 @@ export function Contact() {
           {links.map(([n, href, id, dl]) => (
             <li key={n}>
               <a href={href} {...(dl ? { download: true } : { target: '_blank', rel: 'noopener' })}
-                className="flex h-[52px] items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/[.06] text-[14.5px] font-semibold transition-colors hover:bg-white/[.12]">
-                <span className="lgbox">{id ? <Logo id={id} /> : <Icon name="download" />}</span><span className="max-[360px]:sr-only">{n}</span>
+                className="flex min-h-[70px] flex-col items-center justify-center gap-1.5 rounded-[20px] border border-white/15 bg-white/[.06] px-1 text-[13px] font-semibold sm:h-[52px] sm:min-h-0 sm:flex-row sm:gap-2.5 sm:rounded-full sm:text-[14.5px] transition-colors hover:bg-white/[.12]">
+                <span className="lgbox max-sm:!size-[26px]">{id ? <Logo id={id} /> : <Icon name="download" />}</span><span>{n}</span>
               </a>
             </li>
           ))}

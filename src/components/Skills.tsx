@@ -7,7 +7,7 @@ import { SectionHead } from './Projects';
 
 const CAT_LOGO: Record<string, string> = { net: 'wireshark', sys: 'linux', cloud: 'azure', dev: 'react', db: 'postgresql', hw: 'zebra', ia: 'claude', prod: 'm365' };
 
-const GRID = 'grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 lg:gap-2.5 xl:grid-cols-5';
+const GRID = 'grid grid-cols-2 gap-2 max-[349px]:grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 lg:gap-2.5 xl:grid-cols-5';
 const ITEM = 'flex min-h-[62px] items-center gap-3 rounded-[18px] border border-line px-3 py-2.5 text-sm leading-tight font-medium';
 const ITEM_LOGO = '!size-10 !rounded-xl [&>img]:!size-[26px]';
 
