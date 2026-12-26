@@ -5,7 +5,11 @@ import { useMedia } from './ui';
 
 /* Posición y escala de cada dispositivo en un lienzo de 1000×640 */
 interface Dv { t: 'mac' | 'iphone' | 'pos'; x: number; y: number; s: number; depth: number; from: { x: number; y: number } }
-const SCENES: Record<'web' | 'tpv' | 'laptop', Dv[]> = {
+const SCENES: Record<'web' | 'tpv' | 'laptop' | 'big', Dv[]> = {
+  big: [
+    { t: 'mac', x: 0, y: 24, s: 1.28, depth: 0.3, from: { y: 70, x: 0 } },
+    { t: 'iphone', x: 782, y: 172, s: 0.5, depth: 0.9, from: { y: 40, x: 90 } }
+  ],
   web: [
     { t: 'mac', x: 20, y: 70, s: 1.15, depth: 0.4, from: { y: 70, x: 0 } },
     { t: 'iphone', x: 770, y: 180, s: 0.5, depth: 1.2, from: { y: 40, x: 90 } }
@@ -78,7 +82,7 @@ export function Scene({ p, name, tilt = true }: { p: Project; name: string; tilt
       onPointerLeave={doTilt ? () => { rx.set(0); ry.set(0); } : undefined}>
       <motion.div className="absolute inset-0 [transform-style:preserve-3d]" style={{ rotateX: srx, rotateY: sry }}>
         <div className="stage" style={{ transform: `scale(${k})` }} aria-hidden="true">
-          {SCENES[p.scene].map((d, i) => <Device key={i} d={d} p={p} name={name} progress={scrollYProgress} animate={!reduced} shown={shown || reduced} />)}
+          {SCENES[p.featured ? 'big' : p.scene].map((d, i) => <Device key={i} d={d} p={p} name={name} progress={scrollYProgress} animate={!reduced} shown={shown || reduced} />)}
         </div>
       </motion.div>
     </div>

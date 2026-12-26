@@ -157,6 +157,28 @@ export const TECH: Record<string, string> = {
 
 export const PROJECTS: Project[] = [
   {
+    "id": "quicondueix",
+    "key": "qc",
+    "scene": "web",
+    "isNew": true,
+    "color": "#f5b800",
+    "ink": "#16161a",
+    "url": "https://quicondueix.cat",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Resend",
+      "Cloudflare",
+      "PWA",
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
     "id": "programelo",
     "key": "pg",
     "scene": "web",
@@ -175,28 +197,6 @@ export const PROJECTS: Project[] = [
       "ESC/POS",
       "Resend",
       "Cloudflare",
-      "Claude Code",
-      "Codex"
-    ]
-  },
-  {
-    "id": "quicondueix",
-    "key": "qc",
-    "scene": "web",
-    "isNew": true,
-    "color": "#f5b800",
-    "ink": "#16161a",
-    "url": "https://quicondueix.cat",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "React",
-      "Tailwind CSS",
-      "Supabase",
-      "PostgreSQL",
-      "Resend",
-      "Cloudflare",
-      "PWA",
       "Claude Code",
       "Codex"
     ]
@@ -257,23 +257,23 @@ export const PROJECTS: Project[] = [
 export const SHORT: Record<string, Record<Lang, [string, string]>> = {
   "pg": {
     "es": [
-      "Mi marca de software y webs para negocios",
+      "Mi marca personal de software y webs para negocios",
       "Diseño, programo y mantengo webs, cartas digitales, reservas y TPV para restaurantes, barberías y empresas de la zona."
     ],
     "ca": [
-      "La meva marca de programari i webs per a negocis",
+      "La meva marca personal de programari i webs per a negocis",
       "Dissenyo, programo i mantinc webs, cartes digitals, reserves i TPV per a restaurants, barberies i empreses de la zona."
     ],
     "en": [
-      "My software and web brand for businesses",
+      "My personal brand for business software and websites",
       "I design, build and maintain websites, digital menus, booking systems and POS for local restaurants, barbershops and companies."
     ],
     "fr": [
-      "Ma marque de logiciels et de sites pour les entreprises",
+      "Ma marque personnelle de logiciels et de sites pour entreprises",
       "Je conçois, développe et maintiens des sites, cartes digitales, réservations et caisses pour des restaurants, barbiers et entreprises de la région."
     ],
     "de": [
-      "Meine Marke für Software und Websites",
+      "Meine persönliche Marke für Software und Websites",
       "Ich entwerfe, programmiere und betreue Websites, digitale Speisekarten, Buchungssysteme und Kassen für Restaurants, Barbershops und Firmen aus der Region."
     ]
   },

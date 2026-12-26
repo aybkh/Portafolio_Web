@@ -53,7 +53,7 @@ export function ProjectModal({ id, onClose }: { id: string | null; onClose: () =
               </div>
               <div className="grid gap-4 px-5 pt-5 sm:px-8 sm:pt-6">
                 <div>
-                  <h3 id="modal-title" className="text-[clamp(32px,9vw,48px)] leading-none font-extrabold tracking-[-.04em]">{tx.name}</h3>
+                  <h3 id="modal-title" className="text-[clamp(32px,9vw,48px)] leading-none font-extrabold tracking-[-.04em]">{p.featured ? <span className="font-fraunces font-black">Prográme<span className="text-[#e85c20]">lo</span></span> : tx.name}</h3>
                   <p className="mt-2 text-[15px] font-semibold" style={{ color: 'color-mix(in srgb, var(--c) 65%, var(--text))' }}>{tx.sub}</p>
                 </div>
                 <div className="grid gap-2.5 text-[15.5px] text-muted">

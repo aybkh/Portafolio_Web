@@ -20,7 +20,7 @@ export function SectionHead({ kicker, title, intro }: { kicker: string; title: s
 function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (id: string) => void }) {
   const { t, project } = useI18n();
   const tx = project(p);
-  const even = i % 2 === 0;
+  const even = i % 2 === 1;
   return (
     <motion.article id={`p-${p.id}`} style={{ '--c': p.color } as React.CSSProperties}
       initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.9, ease: EASE }}
@@ -56,31 +56,34 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (id: str
 const SOL_ICONS = ['store', 'qr', 'globe', 'calendar'];
 
 /** Prográmelo: tarjeta grande con los colores de la marca (iguales en tema claro y oscuro) */
-function FeaturedCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }) {
+function FeaturedCard({ p, i: n, onOpen }: { p: Project; i: number; onOpen: (id: string) => void }) {
   const { t, lang, project } = useI18n();
   const tx = project(p);
   return (
     <motion.article id={`p-${p.id}`} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.9, ease: EASE }}
-      className="card scroll-mt-24 !rounded-[30px] !border-[#3a2e25] text-[#f3eee3]" style={{ background: 'radial-gradient(70% 80% at 85% 25%, rgb(240 96 42 / .34), transparent 70%), #17120e' }}>
-      <div className="grid lg:grid-cols-[1fr_1.3fr] lg:items-center">
-        <div className="order-2 flex flex-col gap-4 px-[18px] pt-5 sm:px-[26px] lg:order-1 lg:py-12 lg:pr-2 lg:pl-12">
-          <span className="font-mono text-[13px] font-bold tracking-wide text-[#b5a897]">01</span>
-          <h3 className="text-[clamp(44px,12.5vw,58px)] leading-none font-extrabold tracking-[-.05em] lg:text-[clamp(58px,6.1vw,84px)]">Prográme<span className="text-[#ff7440]">lo</span></h3>
-          <p className="text-[17px] leading-snug font-semibold text-[#ff9468] lg:text-[19px]">{tx.sub}</p>
-          <p className="max-w-[48ch] text-[15.5px] text-[#cfc4b5] lg:text-[16.5px]">{tx.short}</p>
+      className="card scroll-mt-24 !rounded-[30px] !border-[#38302a] font-brand text-[#f0ebe1]" style={{ background: 'radial-gradient(70% 80% at 85% 25%, rgb(240 96 42 / .34), transparent 70%), #17120e' }}>
+      <div className="grid lg:grid-cols-[1fr_1.6fr] lg:items-center">
+        <div className="order-2 flex flex-col gap-4 px-[18px] pt-5 sm:px-[26px] lg:order-1 lg:py-12 lg:pr-0 lg:pl-11">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[13px] font-bold tracking-wide text-[#bfb5a8]">{String(n + 1).padStart(2, '0')}</span>
+            <span className="rounded-full bg-[#ff7040]/15 px-2.5 py-1 text-[11.5px] font-bold uppercase tracking-wide text-[#ff7040]">{t('brand')}</span>
+          </div>
+          <h3><img src="/brand/programelo.webp" alt="Prográmelo" width={900} height={214} className="-ml-1 w-[min(100%,300px)] lg:w-full lg:max-w-[360px]" /></h3>
+          <p className="text-[17px] leading-snug font-semibold text-[#ff7040] lg:text-[19px]">{tx.sub}</p>
+          <p className="max-w-[48ch] text-[15.5px] text-[#bfb5a8] lg:text-[16.5px]">{tx.short}</p>
           <div className="mt-1 grid grid-cols-2 gap-2 sm:flex">
-            <a className="btn !border-transparent !bg-[#f0602a] px-3 text-[14.5px] !text-[#17120e] sm:px-5" href={p.url} target="_blank" rel="noopener">{t('visit')}<Icon name="arrowUpRight" /></a>
+            <a className="btn !border-transparent !bg-[#c24c1a] px-3 text-[14.5px] !text-white sm:px-5" href={p.url} target="_blank" rel="noopener">{t('visit')}<Icon name="arrowUpRight" /></a>
             <button className="btn !border-white/20 !bg-white/5 px-3 text-[14.5px] !text-[#f3eee3] sm:px-5" onClick={() => onOpen(p.id)}>{t('details')}</button>
           </div>
         </div>
-        <div className="order-1 px-3 pt-5 lg:order-2 lg:px-6 lg:pt-10 lg:pb-6"><Scene p={p} name={tx.name} /></div>
+        <div className="order-1 px-3 pt-5 lg:order-2 lg:pt-10 lg:pr-7 lg:pb-7 lg:pl-5"><Scene p={p} name={tx.name} /></div>
       </div>
       <ul className="mt-6 grid gap-px border-t border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
         {(PG[lang] ?? PG.es).solutions.map(([a, d], i) => (
           <li key={a} className="flex gap-3.5 bg-[#17120e] px-[18px] py-4 sm:px-[26px] sm:py-5 lg:flex-col lg:p-7">
             <Icon name={SOL_ICONS[i]} className="mt-0.5 size-6 shrink-0 text-[#ff7440]" />
-            <span><b className="block font-display text-[16.5px] leading-tight font-bold tracking-[-.01em]">{a}</b>
-              <span className="mt-1 block text-[14px] leading-snug text-[#b5a897]">{d}</span></span>
+            <span><b className="block font-fraunces text-[19px] leading-tight font-extrabold tracking-[-.02em]">{a}</b>
+              <span className="mt-1 block text-[14px] leading-snug text-[#bfb5a8]">{d}</span></span>
           </li>
         ))}
       </ul>
@@ -94,7 +97,7 @@ export function Projects({ onOpen }: { onOpen: (id: string) => void }) {
     <section id="proyectos" className="wrap pt-[72px] lg:pt-[120px]">
       <SectionHead kicker={t('proj_kicker')} title={t('proj_title')} intro={t('proj_intro')} />
       <div className="grid gap-[18px] lg:gap-[26px]">
-        {PROJECTS.map((p, i) => p.featured ? <FeaturedCard key={p.id} p={p} onOpen={onOpen} /> : <ProjectCard key={p.id} p={p} i={i} onOpen={onOpen} />)}
+        {PROJECTS.map((p, i) => p.featured ? <FeaturedCard key={p.id} p={p} i={i} onOpen={onOpen} /> : <ProjectCard key={p.id} p={p} i={i} onOpen={onOpen} />)}
       </div>
     </section>
   );

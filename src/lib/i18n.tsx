@@ -4,11 +4,11 @@ import { LANGS, PG, QC, SHORT, UI, type Lang, type Project } from '../data/conte
 
 /* Textos nuevos de la versión React (paleta de comandos, etc.) */
 const UI2: Record<Lang, Record<string, string>> = {
-  es: { search: 'Buscar proyectos, secciones o acciones…', palette: 'Buscar', go: 'Ir a', toggle_theme: 'Cambiar tema claro / oscuro', change_lang: 'Cambiar idioma', no_results: 'Sin resultados', tools: 'Herramientas que uso', drag: 'Desliza para cerrar', replay: 'Volver a dibujar la foto' },
-  ca: { search: 'Cerca projectes, seccions o accions…', palette: 'Cercar', go: 'Anar a', toggle_theme: 'Canviar tema clar / fosc', change_lang: 'Canviar idioma', no_results: 'Sense resultats', tools: 'Eines que faig servir', drag: 'Llisca per tancar', replay: 'Tornar a dibuixar la foto' },
-  en: { search: 'Search projects, sections or actions…', palette: 'Search', go: 'Go to', toggle_theme: 'Toggle light / dark theme', change_lang: 'Change language', no_results: 'No results', tools: 'Tools I use', drag: 'Swipe down to close', replay: 'Draw the photo again' },
-  fr: { search: 'Rechercher projets, sections ou actions…', palette: 'Rechercher', go: 'Aller à', toggle_theme: 'Changer de thème', change_lang: 'Changer de langue', no_results: 'Aucun résultat', tools: 'Outils que j’utilise', drag: 'Glissez pour fermer', replay: 'Redessiner la photo' },
-  de: { search: 'Projekte, Bereiche oder Aktionen suchen…', palette: 'Suchen', go: 'Gehe zu', toggle_theme: 'Hell / Dunkel wechseln', change_lang: 'Sprache wechseln', no_results: 'Keine Ergebnisse', tools: 'Meine Werkzeuge', drag: 'Zum Schließen wischen', replay: 'Foto neu zeichnen' }
+  es: { brand: 'Marca personal', search: 'Buscar proyectos, secciones o acciones…', palette: 'Buscar', go: 'Ir a', toggle_theme: 'Cambiar tema claro / oscuro', change_lang: 'Cambiar idioma', no_results: 'Sin resultados', tools: 'Herramientas que uso', drag: 'Desliza para cerrar', replay: 'Volver a dibujar la foto' },
+  ca: { brand: 'Marca personal', search: 'Cerca projectes, seccions o accions…', palette: 'Cercar', go: 'Anar a', toggle_theme: 'Canviar tema clar / fosc', change_lang: 'Canviar idioma', no_results: 'Sense resultats', tools: 'Eines que faig servir', drag: 'Llisca per tancar', replay: 'Tornar a dibuixar la foto' },
+  en: { brand: 'Personal brand', search: 'Search projects, sections or actions…', palette: 'Search', go: 'Go to', toggle_theme: 'Toggle light / dark theme', change_lang: 'Change language', no_results: 'No results', tools: 'Tools I use', drag: 'Swipe down to close', replay: 'Draw the photo again' },
+  fr: { brand: 'Marque personnelle', search: 'Rechercher projets, sections ou actions…', palette: 'Rechercher', go: 'Aller à', toggle_theme: 'Changer de thème', change_lang: 'Changer de langue', no_results: 'Aucun résultat', tools: 'Outils que j’utilise', drag: 'Glissez pour fermer', replay: 'Redessiner la photo' },
+  de: { brand: 'Persönliche Marke', search: 'Projekte, Bereiche oder Aktionen suchen…', palette: 'Suchen', go: 'Gehe zu', toggle_theme: 'Hell / Dunkel wechseln', change_lang: 'Sprache wechseln', no_results: 'Keine Ergebnisse', tools: 'Meine Werkzeuge', drag: 'Zum Schließen wischen', replay: 'Foto neu zeichnen' }
 };
 
 const B_ = base as unknown as Record<Lang, Record<string, unknown>>;
